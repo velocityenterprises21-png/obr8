@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-canvas text-ink antialiased; scroll-padding-top: 80px; }
+  body { @apply font-body text-base; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: #FFFFFF; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .display { @apply font-display font-normal uppercase; }
+  .gutter { @apply px-4 md:px-8 lg:px-12; }
+  .btn {
+    @apply inline-flex h-14 items-center justify-center rounded bg-ink px-8 text-sm font-semibold uppercase
+      text-canvas transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .field {
+    @apply block w-full rounded border border-muted bg-canvas px-4 py-4 text-base text-ink placeholder:text-muted;
+  }
+  .sold-out {
+    background-image: linear-gradient(to top right, transparent calc(50% - 0.5px), currentColor calc(50% - 0.5px),
+      currentColor calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  }
+  .link { @apply underline underline-offset-4 hover:no-underline; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .prose-body > * + * { @apply mt-4; }
+  .prose-body ul { @apply list-disc pl-6; }
+  .prose-body a { @apply underline underline-offset-4; }
+}
+
+/* Dialog panels (cart, menu, size chart) */
+dialog.panel { max-width: none; max-height: none; border: 0; padding: 0; color: inherit; }
+dialog.panel::backdrop { background: rgb(17 17 17 / 0.5); animation: fade 200ms ease-out; }
+dialog.panel-right { margin: 0 0 0 auto; animation: from-right 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog.panel-left { margin: 0 auto 0 0; animation: from-left 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog.panel-center { margin: auto; animation: fade 200ms ease-out; }
+dialog.panel.is-closing { transition: transform 200ms ease-in, opacity 200ms ease-in; }
+dialog.panel-right.is-closing { transform: translateX(100%); }
+dialog.panel-left.is-closing { transform: translateX(-100%); }
+dialog.panel-center.is-closing { opacity: 0; }
+html:has(dialog.panel[open]) { overflow: hidden; scrollbar-gutter: stable; }
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-100%); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* The delay keeps the bar hidden on fast page changes */
+.nav-progress { animation: progress 8s cubic-bezier(0.1, 0.8, 0.2, 1) 150ms both; }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(0.9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
